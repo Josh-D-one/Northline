@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex">
+<title>Northline admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="boot" class="boot" role="status">Loading…</div>
+<section id="login" class="login" aria-labelledby="lgt" hidden>
+  <div class="lg-hero">
+    <div class="lg-brand">Northline</div>
+    <div><h1>Your shop, in order.</h1><p>Sign in to manage products, photos and opening hours.</p></div>
+    <figure class="lg-art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6a2 2 0 1 1 2 2c0 1-2 1.5-2 3l9 5.5a1 1 0 0 1-.5 1.8h-17a1 1 0 0 1-.5-1.8L12 11"/></svg><figcaption>Admin</figcaption></figure>
+  </div>
+  <div class="lg-form"><div class="lg-box">
+    <h2 id="lgt">Sign in</h2>
+    <p class="sub">Use the email and password for your shop account.</p>
+    <div class="lcfg" id="lcfg" hidden>Add your Firebase settings to config.js, then reload this page.</div>
+    <form id="lf" novalidate>
+      <div class="fld"><label for="em">Email</label><input id="em" type="email" autocomplete="username" inputmode="email" required></div>
+      <div class="fld"><label for="pw">Password</label><span class="pwrap"><input id="pw" type="password" autocomplete="current-password" required><button type="button" id="pv" aria-pressed="false">Show</button></span></div>
+      <p class="lerr" id="lerr" role="alert"></p>
+      <button class="btn solid" id="lb" type="submit">Sign in</button>
+    </form>
+    <button class="lg-link" id="lfg" type="button">Forgot your password?</button>
+    <p class="lg-note">Staff only. Need access? Ask the shop owner to add you.</p>
+  </div></div>
+</section>
+
+<div id="app" hidden>
+<aside class="rail" id="rail" aria-label="Main menu">
+  <div class="logo"><span class="mark" id="mk">N</span><span class="lt" id="bn">Northline</span></div>
+  <button class="sw" id="sw" aria-label="Search and actions, Command K" title="Search and actions (⌘K)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="lt">Search or jump to</span><kbd class="lt">⌘K</kbd></button>
+  <div class="rule"></div>
+  <nav aria-label="Main">
+    <button class="ni" data-go="top" data-i="home" aria-current="page" aria-label="Overview" title="Overview"><span class="lt">Overview</span></button>
+    <div class="grp open"><button class="gh" data-i="layers" aria-expanded="true" aria-label="Catalogue" title="Catalogue"><span class="lt">Catalogue</span><span class="n" id="ng-cat">3</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="gi" data-t="Catalogue"><button class="ni" data-go="s2" data-i="tag" aria-label="Products"><span class="lt">Products</span><span class="n" id="np">3</span></button><button class="ni" data-go="s3" data-i="grid" aria-label="Categories"><span class="lt">Categories</span></button></div></div>
+    <div class="grp"><button class="gh" data-i="store" aria-expanded="false" aria-label="Shop" title="Shop"><span class="lt">Shop</span><span class="n" id="ng-shop">1</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="gi" data-t="Shop"><button class="ni" data-go="s4" data-i="clock" aria-label="Business info"><span class="lt">Business info</span><span class="n" id="nbz">1</span></button><button class="ni" data-go="s5" data-i="ext" aria-label="Storefront"><span class="lt">Storefront</span></button></div></div>
+    <button class="ni" data-go="" data-i="sett" aria-label="Settings" title="Settings"><span class="lt">Settings</span></button>
+  </nav>
+  <div class="rule"></div>
+  <button class="tb" id="theme" data-i="moon" aria-label="Switch theme" title="Switch theme"><span class="lt" id="tlab"></span></button>
+  <button class="tb" id="out" data-i="out" aria-label="Sign out" title="Sign out"><span class="lt">Sign out</span></button>
+  <div class="me"><span class="av" id="av">N</span><span class="lt" id="who"></span></div>
+</aside>
+<button class="tog" id="tog" aria-label="Expand menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+
+<main>
+  <div class="top">
+    <h1><span id="gr">Good morning</span><small id="dt"></small></h1>
+    <button class="ibtn" aria-label="Notifications, 1 unread"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><i></i></button>
+    <button class="btn solid cta" id="add" aria-label="Add product"><span class="ic" aria-hidden="true"><svg class="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg><svg class="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="lbl" aria-hidden="true"><span class="a">Add product</span><span class="b">New arrival!</span></span></button>
+  </div>
+
+  <section class="acc lead open" id="s1" data-t="Needs you now">
+    <ul class="acts">
+      <li class="act" id="a-photo" data-d="warn"><i class="dot warn"></i><div><b></b><small></small></div><button class="btn line sm" id="b-photo">Add photos</button></li>
+      <li class="act" id="a-draft" data-d="info"><i class="dot info"></i><div><b></b><small></small></div><button class="btn line sm" id="b-draft">Review drafts</button></li>
+      <li class="act" id="a-out" data-d="warn"><i class="dot warn"></i><div><b></b><small></small></div><button class="btn line sm" id="b-out">Review</button></li>
+      <li class="act" id="a-hours" data-d="info"><i class="dot info"></i><div><b></b><small></small></div><button class="btn line sm" id="b-hours">Edit hours</button></li>
+    </ul>
+  </section>
+
+  <section class="acc open" id="s2" data-t="Manage products">
+    <div class="tools"><div class="chips" id="chips" role="group" aria-label="Filter products"></div>
+      <input class="fi" id="os" type="search" placeholder="Search products" aria-label="Search products"></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Product</th><th class="r">Price</th><th>Available</th><th>Published</th><th>Status</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="empty" id="oempty" hidden>No products match. Clear the search or pick another filter.</div>
+    <input type="file" id="file" accept="image/*" hidden>
+  </section>
+
+  <section class="acc" id="s3" data-t="Organise categories">
+    <ul class="cats" id="cats"></ul>
+    <div class="addc"><input class="fi" id="cin" placeholder="New category name" aria-label="New category name"><button class="btn line sm" id="cadd">Add category</button></div>
+  </section>
+
+  <section class="acc" id="s4" data-t="Business info">
+    <div class="fm">
+      <label>Business name<input id="f1" autocomplete="organization"></label>
+      <label>WhatsApp number<input id="f2" inputmode="tel" placeholder="+234 …"></label>
+      <label class="w2">Address<input id="f3" autocomplete="street-address"></label>
+      <label>Monday to Saturday<input id="f4" placeholder="10:00 – 19:00"></label>
+      <label>Sunday<input id="f5" placeholder="Closed"></label>
+    </div>
+    <div class="fa"><button class="btn solid" id="save">Save changes</button><span id="sv"></span></div>
+  </section>
+
+  <section class="acc" id="s5" data-t="Check the storefront">
+    <div class="abp"><div class="pulse">
+      <div class="pt"><div><div class="pl2">On the storefront now</div><div class="big" id="big"></div><div class="pd">products live for shoppers</div><a class="btn light" id="vs" href="./" target="_blank" rel="noopener">View storefront</a></div>
+        <figure class="art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6a2 2 0 1 1 2 2c0 1-2 1.5-2 3l9 5.5a1 1 0 0 1-.5 1.8h-17a1 1 0 0 1-.5-1.8L12 11"/></svg></figure></div>
+      <dl class="stats" id="stats"></dl>
+    </div></div>
+  </section>
+</main>
+
+<div class="pal" id="pal" hidden><div class="pbox" role="dialog" aria-modal="true" aria-label="Actions">
+  <div class="pin"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="pq" placeholder="Search actions and products" aria-label="Search actions" autocomplete="off"><kbd>Esc</kbd></div>
+  <ul class="pl" id="pl" role="listbox"></ul></div></div>
+<div class="pal" id="ed" hidden><div class="pbox ed" role="dialog" aria-modal="true" aria-labelledby="edt">
+  <div class="edh"><h2 id="edt">Edit product</h2><button class="ibtn" id="edx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="edb">
+    <div class="edp"><div class="eph" id="eph"></div><button class="btn line sm" id="edph">Choose photo</button><button class="btn line sm" id="edrm" hidden>Remove photo</button></div>
+    <div class="edf">
+      <label>Name<input id="e1" autocomplete="off"></label>
+      <label>Category<select id="e2"></select></label>
+      <label>Price<input id="e3" inputmode="decimal" placeholder="0"></label>
+    </div>
+  </div>
+  <div class="eda"><button class="btn line" id="edd">Delete</button><button class="btn solid" id="eds">Save product</button></div>
+</div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
