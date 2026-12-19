@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northline Boutique | Natural-fabric clothing, fitted in person</title>
+  <meta name="description" content="Northline Boutique sells considered clothing in natural fabrics. Browse the collection, then ask about sizes and availability on WhatsApp.">
+  <meta name="theme-color" content="#16202a">
+  <link rel="canonical" href="https://www.example.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Northline Boutique">
+  <meta property="og:description" content="Natural-fabric clothing, chosen in small runs and fitted in person.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316202a'/%3E%3Cpath d='M9 25V7l14 18V7' fill='none' stroke='%23a9bfca' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Northline Boutique, home">Northline</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" class="nav" aria-label="Main">
+        <ul>
+          <li><a href="#collection">Collection</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#visit">Visit</a></li>
+          <li><a class="btn btn-solid" href="#" data-wa="Hi Northline, I have a question about your clothing.">Message us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Cut clean. Made to last.</h1>
+          <p>Linen, wool and merino in small runs, chosen by us and fitted in person at our Harbour Lane shop. Message us to check sizes and availability.</p>
+          <div class="actions">
+            <a class="btn btn-light" href="#collection">Browse the collection</a>
+            <a class="btn btn-wa" href="#" data-wa="Hi Northline, I'd like to know what's new in store this week.">Ask us on WhatsApp</a>
+          </div>
+        </div>
+        <figure class="hero-art" data-hero-art>
+          <figcaption>Harbour Wool Coat, Autumn/Winter</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="strip" aria-hidden="true"></div>
+
+    <section class="section" id="collection" aria-labelledby="collection-title">
+      <div class="wrap">
+        <h2 id="collection-title">The collection</h2>
+        <p class="lead">Found something you like? Tap Enquire and WhatsApp opens with the item already named. We reply with sizes, colours and a time to come in and try it on.</p>
+        <div class="filters" id="filters" role="group" aria-label="Filter products by category"></div>
+        <p class="sr-only" id="result-count" role="status"></p>
+        <div class="grid" id="product-grid"></div>
+        <noscript><p>The collection needs JavaScript to display. You can still message us on WhatsApp using the button at the top of the page.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div>
+          <h2 id="about-title">A small shop with a long memory.</h2>
+          <p class="lead">Northline opened in 2014 with one rail of coats and a simple rule: if we wouldn't wear it for ten winters, we don't stock it. We still buy in small runs from a handful of mills and makers, and we know every piece on the floor.</p>
+        </div>
+        <dl class="values">
+          <div><dt>Natural fabrics</dt><dd>Wool, linen, cotton and merino. They wear in, not out.</dd></div>
+          <div><dt>Small runs</dt><dd>We order few of each style, so you won't see it on everyone.</dd></div>
+          <div><dt>Fitted in person</dt><dd>Try anything on in the shop. We'll advise on tailoring and care.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="visit" aria-labelledby="visit-title">
+      <div class="wrap visit-grid">
+        <div>
+          <h2 id="visit-title">Visit the shop</h2>
+          <dl class="info">
+            <div><dt>Address</dt><dd><a data-biz="address"></a></dd></div>
+            <div><dt>Phone</dt><dd><a data-biz="phone"></a></dd></div>
+            <div><dt>Email</dt><dd><a data-biz="email"></a></dd></div>
+          </dl>
+          <h3>Opening hours</h3>
+          <dl class="hours" id="hours"></dl>
+          <div class="actions">
+            <a class="btn btn-wa" href="#" data-wa="Hi Northline, I'd like to visit the shop. Are you open today?">Check we're open</a>
+            <a class="btn btn-line" id="directions" href="#" target="_blank" rel="noopener">Get directions</a>
+          </div>
+        </div>
+        <div class="map" id="map"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="strip" aria-hidden="true"></div>
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <p>&copy; <span id="year"></span> Northline Boutique. All rights reserved.</p>
+      <p>Website by Axora Digital Services</p>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="#" data-wa="Hi Northline, I'd like to ask about an item." aria-label="Chat with us on WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+</body>
+</html>
